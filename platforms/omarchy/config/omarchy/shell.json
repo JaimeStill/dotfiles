@@ -58,10 +58,10 @@
           "id": "omarchy.elsewhen",
           "cities": [
             {
-              "name": "Fayetteville",
+              "name": "Rockfish",
               "zone": "America/New_York",
-              "lat": 35.05266,
-              "lon": -78.87836,
+              "lat": 34.99266,
+              "lon": -79.06614,
               "region": "North Carolina, US"
             },
             {
