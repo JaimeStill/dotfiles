@@ -19,6 +19,7 @@ ln -sfn "$HOME/.local/state/omarchy/current/theme" "$HOME/.local/state/dotfiles/
 ln -sf "$config/hypr/bindings.lua" "$HOME/.config/hypr/bindings.lua"
 ln -sf "$config/hypr/hyprland.lua" "$HOME/.config/hypr/hyprland.lua"
 ln -sf "$config/hypr/looknfeel.lua" "$HOME/.config/hypr/looknfeel.lua"
+ln -sf "$config/hypr/workspace-restore.lua" "$HOME/.config/hypr/workspace-restore.lua"
 
 # hyprland.lua requires hypr.envs for per-machine env vars (GPU driver, cursor
 # theme, etc.) — not tracked here since it doesn't travel between machines.

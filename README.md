@@ -193,7 +193,11 @@ Shared:
 Omarchy (`platforms/omarchy/`):
 
 - `config/hypr/{bindings.lua,hyprland.lua,looknfeel.lua}` — custom keybindings and the
-  `omarchy_preinstalled_bindings = false` toggle. `input.lua`, `autostart.lua`, `hyprsunset.conf`
+  `omarchy_preinstalled_bindings = false` toggle.
+- `config/hypr/workspace-restore.lua` — works around per-monitor workspaces coming back
+  renumbered (empty 1, then 1 → 2, 10 → 3) after a monitor turns off or unplugs and returns
+  ([omacom/omarchy#16328](https://github.com/omacom/omarchy/issues/16328)). Delete it, and its
+  `require` in `hyprland.lua`, once the upstream fix (#16349) ships. `input.lua`, `autostart.lua`, `hyprsunset.conf`
   aren't tracked — they're untouched Omarchy defaults.
 - `config/{alacritty,ghostty,foot}` — font, padding, and keybinding customizations layered on top
   of each terminal's `import`/`include` of the active Omarchy theme.
