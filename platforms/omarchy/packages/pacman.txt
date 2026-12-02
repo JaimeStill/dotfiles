@@ -8,7 +8,6 @@ kitty
 pandoc-cli
 presenterm
 signal-desktop
-spotify
 ttf-cascadia-mono-nerd
 typst
 yazi

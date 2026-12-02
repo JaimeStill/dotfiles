@@ -32,8 +32,6 @@ if [[ ! -f "$HOME/.config/hypr/envs.lua" ]]; then
 LUA
 fi
 
-ln -sf "$config/spotify-flags.conf" "$HOME/.config/spotify-flags.conf"
-
 ln -sf "$config/kitty/platform.conf" "$HOME/.config/kitty/platform.conf"
 ln -sf "$config/alacritty/alacritty.toml" "$HOME/.config/alacritty/alacritty.toml"
 ln -sf "$config/ghostty/config" "$HOME/.config/ghostty/config"
@@ -52,6 +50,8 @@ link_dir "$config/aether/blueprints" "$HOME/.config/aether/blueprints"
 ln -sf "$platform_dir/bin/omarchy-font-size-set" "$HOME/.local/bin/omarchy-font-size-set"
 # Retired: Super + L uses the stock layout toggle again (floating included).
 rm -f "$HOME/.local/bin/omarchy-workspace-layout-tiling-toggle"
+# Retired: spotifast replaced the official Spotify client and its Wayland flags.
+rm -f "$HOME/.config/spotify-flags.conf"
 
 # Agent Insights replaces the stock omarchy.agents bar widget (shell.json's bar
 # layout names it). Last and non-fatal: offline or with no running shell, the rest

@@ -8,7 +8,6 @@ set -euo pipefail
 # install (theme/policy integration, service enablement, default-app wiring).
 omarchy install browser chrome
 omarchy install service signal
-omarchy install service spotify
 # Also sets kitty as the system default terminal (SUPER+Return, xdg-terminal-exec).
 omarchy install terminal kitty
 # Also switches the system font to it (terminal configs already hardcode this
@@ -16,7 +15,7 @@ omarchy install terminal kitty
 omarchy install font 'Cascadia Mono' ttf-cascadia-mono-nerd 'CaskaydiaMono Nerd Font'
 
 # No dedicated install group; the omarchy CLI's generic AUR helper.
-omarchy-pkg-aur-add proton-authenticator-bin
+omarchy-pkg-aur-add proton-authenticator-bin spotifast-bin
 
 # No dedicated install group; official repo packages via the generic helper.
 omarchy-pkg-add aws-cli-v2 azure-cli caligula dfu-util github-cli glab pandoc-cli presenterm typst yazi

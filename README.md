@@ -214,10 +214,6 @@ Omarchy (`platforms/omarchy/`):
 - `config/aether/{settings.json,favorites.json,wallhaven.json,blueprints/}` — the Aether theme
   engine's source config. `aether/theme/` (rendered per-app output) and the empty `themes/`,
   `custom/` directories aren't tracked — they're generated, not source.
-- `config/spotify-flags.conf` — runs Spotify natively on Wayland instead of through Xwayland
-  (read by the `/usr/bin/spotify` wrapper). Sharper under fractional scaling, and Spotify keeps
-  launching even if the Xwayland socket in `/tmp/.X11-unix/` disappears, which otherwise makes it
-  exit silently.
 - `bin/omarchy-font-size-set` — sets font size across all four terminals. Omarchy's own
   `omarchy-font-set` handles font *family* globally but never size (the only trace is a hardcoded,
   buggy `:size=9` it forces into foot's config as a side effect); this applies the same
