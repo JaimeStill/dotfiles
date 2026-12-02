@@ -21,3 +21,8 @@
 [credential "https://gitlab.com"]
 	helper = 
 	helper = !glab auth git-credential
+[filter "lfs"]
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f

@@ -90,7 +90,8 @@
         {
           "id": "omarchy.system-update"
         }
-      ]
+      ],
+      "tray": []
     },
     "position": "top",
     "transparent": false
@@ -101,7 +102,6 @@
   },
   "plugins": [],
   "version": 1,
-  "disabledPlugins": [],
   "dock": {
     "autohide": true
   }

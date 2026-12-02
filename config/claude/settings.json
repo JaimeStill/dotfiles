@@ -52,7 +52,7 @@
   "autoCompactEnabled": true,
   "idleCompaction": false,
   "switchModelsOnFlag": true,
+  "remoteControlAtStartup": true,
   "agentPushNotifEnabled": true,
-  "skipAutoPermissionPrompt": true,
-  "remoteControlAtStartup": true
+  "skipAutoPermissionPrompt": true
 }
