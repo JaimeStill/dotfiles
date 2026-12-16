@@ -13,9 +13,12 @@ compile = false
 [tools]
 buf = "latest"
 bun = "latest"
+crane = "latest"
 dotnet = "latest"
 go = "latest"
+helm = "latest"
 hyperfine = "latest"
+kubectl = "latest"
 node = "latest"
 npm = "latest"
 pi = "latest"
