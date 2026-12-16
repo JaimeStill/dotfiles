@@ -7,6 +7,10 @@ detect_platform() {
     echo omarchy
   elif [[ -f /etc/dgx-release ]]; then
     echo dgx
+  # Headless only: any other Ubuntu without a desktop. DGX OS is Ubuntu too, so this stays last.
+  elif grep -qx 'ID=ubuntu' /etc/os-release 2>/dev/null &&
+    [[ ! -d /usr/share/xsessions && ! -d /usr/share/wayland-sessions ]]; then
+    echo ubuntu-server
   fi
 }
 

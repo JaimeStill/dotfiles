@@ -1,0 +1,5 @@
+# shellcheck shell=bash
+# Interactive shell setup on a headless Ubuntu Server, sourced from the end of ~/.bashrc.
+if command -v mise >/dev/null; then
+  eval "$(mise activate bash)"
+fi

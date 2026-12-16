@@ -1,8 +1,8 @@
 # dotfiles
 
 Consolidated desktop configuration, dotfiles, and wallpapers — a one-stop restore for any machine
-running this setup. Two platforms today: Omarchy (Hyprland-based Arch Linux) and DGX OS (NVIDIA's
-Ubuntu-based OS on the GB10 workstations).
+running this setup. Three platforms today: Omarchy (Hyprland-based Arch Linux), DGX OS (NVIDIA's
+Ubuntu-based OS on the GB10 workstations), and headless Ubuntu Server.
 
 ## Layout
 
@@ -12,11 +12,14 @@ platform lives under `platforms/<platform>/` and is only ever applied there.
 - `install.sh` — links the shared configs, detects the platform, then runs that platform's
   `install.sh`. Detection (`lib/platform.sh`): `$OMARCHY_PATH` (`/usr/share/omarchy`, or
   `~/.local/share/omarchy` on pre-Quattro installs) means Omarchy,
-  `/etc/dgx-release` means DGX OS. Every platform script also refuses to run on the wrong one.
+  `/etc/dgx-release` means DGX OS, and any other Ubuntu without a desktop means Ubuntu Server.
+  Every platform script also refuses to run on the wrong one.
 - `platforms/omarchy/` — Hyprland, Omarchy hooks/backgrounds, Aether, the other terminals, the
   pacman/AUR package set.
 - `platforms/dgx/` — GNOME setup, root-level system setup, DGX-only mise tools, tmux and herdr
   configs, the stand-in theme.
+- `platforms/ubuntu-server/` — the shell, mise and base packages for a headless server. Of the shared
+  configs it links only `gitconfig` and `bashrc.local`.
 
 **Themes.** The shared nvim and kitty configs load their theme from `~/.local/state/dotfiles/theme/`.
 Each platform points that at its own source: Omarchy at its live theme
@@ -157,6 +160,16 @@ allocates from it on demand (`nvidia-smi` reports memory as N/A). What does bite
 tools can underestimate free memory. Run `drop-caches` (from `platforms/dgx/bin/`) before loading a
 large model, or lower vLLM's `--gpu-memory-utilization`.
 
+## Restoring on a headless Ubuntu Server
+
+1. On the server's console, clone this repo to `~/dotfiles`.
+2. Run `sudo platforms/ubuntu-server/system-setup.sh`. Steps, in order (pass step names to run just
+   those): `timezone` (New York), `apt` (updates, then base packages, including `kitty-terminfo`), and
+   `tailscale` (Tailscale's own apt repo). It doesn't join the tailnet; run `sudo tailscale up --ssh`,
+   with the tags this server needs.
+3. Run `./install.sh`. No sudo needed.
+4. Log out and back in.
+
 ## What's tracked here, and why
 
 Shared:
@@ -265,6 +278,15 @@ DGX OS (`platforms/dgx/`):
   `noctis_obscuro` from [talha-akram/noctis.nvim](https://github.com/talha-akram/noctis.nvim), a
   port of the Noctis editor theme, with kitty's background showing through.
 - `bin/drop-caches` — page cache flush (see GPU memory above).
+
+Ubuntu Server (`platforms/ubuntu-server/`):
+
+- `install.sh`, `system-setup.sh` — user-level and root-level setup (see above). `install.sh` also
+  gives kitty sessions Ubuntu's colored prompt, and installs mise, with no global tools: a server
+  takes its tools from each project's own mise config.
+- `env.sh` — `PATH` for `~/.local/bin` and mise shims, sourced as on DGX OS, so `ssh host cmd` finds
+  them.
+- `bashrc` — activates mise in interactive shells.
 
 ## What's deliberately not tracked
 
