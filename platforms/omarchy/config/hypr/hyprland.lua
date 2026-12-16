@@ -33,3 +33,11 @@ require("default.hypr.toggles")
 -- dotfiles, same as hypr/monitors.lua. pcall so a machine without one yet
 -- doesn't fail the whole config.
 pcall(require, "hypr.envs")
+
+-- Proton Pass cuts off its right edge in a narrow tile, so float it at a size
+-- that fits the full three-pane layout, scaled down on smaller screens.
+o.window("^proton-pass$", {
+  float = true,
+  center = true,
+  size = { "min(1600,monitor_w*0.9)", "min(1150,monitor_h*0.85)" },
+})

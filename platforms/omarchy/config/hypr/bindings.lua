@@ -11,7 +11,8 @@ o.bind("SUPER + SHIFT + D", "Docker", { tui = "lazydocker" })
 o.bind("SUPER + SHIFT + G", "Signal", { omarchy = "signal" })
 
 -- Replacements for stock preinstalled apps.
-o.bind("SUPER + SHIFT + SLASH", "Passwords", { launch = "proton-authenticator" })
+o.bind("SUPER + SHIFT + SLASH", "Passwords", { launch = "proton-pass" })
+o.bind("SUPER + CTRL + SLASH", "Authenticator", { launch = "proton-authenticator" })
 
 -- Additions. o.rebind only exists from Omarchy 4.5 on, so it tells the two
 -- apart and the same file works on machines on either side of the update.

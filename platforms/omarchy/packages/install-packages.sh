@@ -15,7 +15,7 @@ omarchy install terminal kitty
 omarchy install font 'Cascadia Mono' ttf-cascadia-mono-nerd 'CaskaydiaMono Nerd Font'
 
 # No dedicated install group; the omarchy CLI's generic AUR helper.
-omarchy-pkg-aur-add proton-authenticator-bin spotifast-bin
+omarchy-pkg-aur-add proton-authenticator-bin proton-pass-bin spotifast-bin
 
 # No dedicated install group; official repo packages via the generic helper.
 omarchy-pkg-add aws-cli-v2 azure-cli caligula dfu-util github-cli glab pandoc-cli presenterm typst yazi

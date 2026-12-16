@@ -1,3 +1,4 @@
 google-chrome
 proton-authenticator-bin
+proton-pass-bin
 spotifast-bin
